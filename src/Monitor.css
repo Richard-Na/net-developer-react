@@ -1,0 +1,12 @@
+.system-monitor { padding: 9vw; background: #e7e2d7; display: grid; grid-template-columns: .8fr 1.2fr; gap: 7vw; }
+.monitor-heading h2 { font-size: clamp(40px, 5vw, 70px); margin: 27px 0; }
+.monitor-heading h2 i { color: #df7659; }
+.monitor-heading > p:last-child { max-width: 340px; color: #625e55; font-size: 14px; line-height: 1.75; }
+.monitor-cards { display: grid; gap: 14px; }
+.metric-card { height: 208px; padding: 23px; position: relative; overflow: hidden; background: #f7f4ed; border: 1px solid #d5cec2; }
+.metric-card > div:first-child { display: flex; justify-content: space-between; align-items: start; }
+.metric-card span, .metric-card small { font: 10px 'DM Mono', monospace; text-transform: uppercase; letter-spacing: .04em; }
+.metric-card b { font-size: 44px; letter-spacing: -.08em; line-height: .8; }
+.usage-chart { position: absolute; left: 0; bottom: 42px; width: 100%; height: 78px; }
+.metric-card small { position: absolute; left: 23px; bottom: 20px; color: #777168; }
+@media (max-width: 700px) { .system-monitor { padding: 75px 25px; display: block; } .monitor-heading { margin-bottom: 39px; } }

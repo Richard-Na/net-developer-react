@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import './App.css'
+import './Monitor.css'
 
 const projects = [
   { name: 'HOMEROOM', type: 'Brand system', color: 'coral', mark: 'H' },
@@ -7,8 +8,43 @@ const projects = [
   { name: 'LAYERED', type: 'Digital experience', color: 'lime', mark: 'L' },
 ]
 
+type SystemStats = { cpu: number; memory: number; memoryUsed: number; memoryTotal: number }
+
+const formatGb = (bytes: number) => `${(bytes / 1024 ** 3).toFixed(1)} GB`
+
+function UsageChart({ values, color }: { values: number[]; color: string }) {
+  const points = values.map((value, index) => `${(index / 29) * 100},${100 - value}`).join(' ')
+  return <svg className="usage-chart" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <polyline points={`0,100 ${points} 100,100`} fill={color} opacity=".15" />
+    <polyline points={points} fill="none" stroke={color} strokeWidth="2" vectorEffect="non-scaling-stroke" />
+  </svg>
+}
+
 function App() {
   const [notice, setNotice] = useState('새로운 프로젝트를 함께 시작해 볼까요?')
+  const [stats, setStats] = useState<SystemStats | null>(null)
+  const [cpuHistory, setCpuHistory] = useState<number[]>([])
+  const [memoryHistory, setMemoryHistory] = useState<number[]>([])
+
+  useEffect(() => {
+    let active = true
+    const pollStats = async () => {
+      try {
+        const response = await fetch('/api/system-stats')
+        if (!response.ok) throw new Error('System stats are unavailable')
+        const nextStats: SystemStats = await response.json()
+        if (!active) return
+        setStats(nextStats)
+        setCpuHistory((history) => [...history, nextStats.cpu].slice(-30))
+        setMemoryHistory((history) => [...history, nextStats.memory].slice(-30))
+      } catch {
+        // The feature is available only while the local Vite server is running.
+      }
+    }
+    void pollStats()
+    const timer = window.setInterval(() => void pollStats(), 1000)
+    return () => { active = false; window.clearInterval(timer) }
+  }, [])
 
   const scrollToWork = () => {
     document.querySelector('#work')?.scrollIntoView({ behavior: 'smooth' })
@@ -66,6 +102,26 @@ function App() {
               <span className="card-arrow">↗</span>
             </article>
           ))}
+        </div>
+      </section>
+
+      <section className="system-monitor" aria-labelledby="monitor-title">
+        <div className="monitor-heading">
+          <p className="section-label">Local system monitor</p>
+          <h2 id="monitor-title">내 PC의 현재<br /><i>리듬을 읽는 중</i></h2>
+          <p>이 컴퓨터에서 실행 중인 로컬 서버의 CPU와 메모리 사용량을 1초마다 갱신합니다.</p>
+        </div>
+        <div className="monitor-cards">
+          <article className="metric-card cpu-metric">
+            <div><span>CPU usage</span><b>{stats ? `${stats.cpu}%` : '—'}</b></div>
+            <UsageChart values={cpuHistory} color="#ff714f" />
+            <small>지난 30초 · 전체 프로세서</small>
+          </article>
+          <article className="metric-card memory-metric">
+            <div><span>Memory usage</span><b>{stats ? `${stats.memory}%` : '—'}</b></div>
+            <UsageChart values={memoryHistory} color="#7099b8" />
+            <small>{stats ? `${formatGb(stats.memoryUsed)} / ${formatGb(stats.memoryTotal)}` : '측정 준비 중'}</small>
+          </article>
         </div>
       </section>
 
