@@ -1,121 +1,83 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
 import './App.css'
 
+const projects = [
+  { name: 'HOMEROOM', type: 'Brand system', color: 'coral', mark: 'H' },
+  { name: 'MORNING NOTE', type: 'Editorial design', color: 'blue', mark: 'M' },
+  { name: 'LAYERED', type: 'Digital experience', color: 'lime', mark: 'L' },
+]
+
 function App() {
-  const [count, setCount] = useState(0)
+  const [notice, setNotice] = useState('새로운 프로젝트를 함께 시작해 볼까요?')
+
+  const scrollToWork = () => {
+    document.querySelector('#work')?.scrollIntoView({ behavior: 'smooth' })
+    setNotice('작업물을 둘러보고 마음에 드는 방향을 찾아보세요.')
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
+    <main>
+      <nav className="nav" aria-label="주요 메뉴">
+        <a className="brand" href="#top" aria-label="Serein home">SEREIN<span>®</span></a>
+        <div className="nav-links">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
         </div>
+        <button className="menu-button" onClick={scrollToWork}>Explore <span>↘</span></button>
+      </nav>
+
+      <section className="hero" id="top">
+        <div className="hero-copy">
+          <p className="eyebrow">Independent creative studio · Seoul</p>
+          <h1>좋은 생각이<br /><em>오래 머무는</em><br />장면을 만듭니다.</h1>
+          <p className="intro">Serein은 브랜드의 본질을 발견하고, 사람들의 일상 속에서 자연스럽게 기억되는 경험을 디자인합니다.</p>
+          <button className="round-link" onClick={scrollToWork}>최근 작업 보기 <span>↓</span></button>
+        </div>
+        <div className="hero-art" aria-hidden="true">
+          <div className="sun" />
+          <div className="arch arch-one" />
+          <div className="arch arch-two" />
+          <p>EVERYDAY<br />WONDER</p>
+          <div className="orb" />
+          <span className="art-caption">01 — EST. 2024</span>
+        </div>
+      </section>
+
+      <section className="statement" id="about">
+        <p className="section-label">Our point of view</p>
         <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+          <h2>낯선 것보다,<br />새롭게 <i>발견되는</i> 것을<br />좋아합니다.</h2>
+          <p>복잡한 이야기를 선명하게 다듬고, 작은 디테일에 온기를 더합니다. 전략부터 아이덴티티, 디지털 경험까지 브랜드가 자신다운 목소리를 갖도록 돕습니다.</p>
         </div>
       </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <section className="work-section" id="work">
+        <div className="section-head">
+          <p className="section-label">Selected work</p>
+          <span>(2023—2025)</span>
+        </div>
+        <div className="project-grid">
+          {projects.map((project, index) => (
+            <article className={`project-card ${project.color}`} key={project.name}>
+              <div className="project-number">0{index + 1}</div>
+              <div className="project-mark">{project.mark}</div>
+              <div className="project-info"><h3>{project.name}</h3><p>{project.type}</p></div>
+              <span className="card-arrow">↗</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="contact" id="contact">
+        <p className="section-label">A new beginning</p>
+        <h2>다음 장면을<br />함께 만들까요?</h2>
+        <p className="notice" aria-live="polite">{notice}</p>
+        <a className="email" href="mailto:hello@serein.studio">hello@serein.studio <span>↗</span></a>
+      </section>
+
+      <footer><span>© 2025 Serein Studio</span><span>Built with care in Seoul</span><a href="#top">Back to top ↑</a></footer>
+    </main>
   )
 }
 
