@@ -1,0 +1,467 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   1단계 학습 화면 스타일
+   index.css의 색/서체(크림 배경 + DM Sans / DM Mono / Playfair Display)를 그대로 씁니다.
+   클래스 이름은 모두 s1- 로 시작해, 기존 Serein 페이지의 스타일과 부딪히지 않게 했습니다.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.s1-page {
+  /* App.css의 main{overflow:hidden} 규칙이 이 화면까지 번지지 않도록 명시합니다. */
+  overflow: visible;
+  padding: 0 0 90px;
+  background: #f5f1e9;
+  color: #202018;
+}
+
+.s1-page h1, .s1-page h2, .s1-page h3 {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.15;
+}
+
+.s1-page p { margin: 0; }
+
+.s1-hero,
+.s1-concepts,
+.s1-board,
+.s1-inspector,
+.s1-notes {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: 5vw;
+  padding-right: 5vw;
+}
+
+/* ── 헤더 ─────────────────────────────────────────────────────────────── */
+.s1-hero {
+  padding-top: 58px;
+  padding-bottom: 34px;
+  border-bottom: 1px solid #d8d3c8;
+}
+
+.s1-eyebrow {
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #8a8478;
+  margin-bottom: 18px;
+}
+
+.s1-title {
+  font-size: clamp(34px, 4.4vw, 54px);
+}
+
+.s1-title em {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  color: #df7659;
+}
+
+.s1-lead {
+  max-width: 660px;
+  margin-top: 18px;
+  color: #5d584f;
+  font-size: 15px;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+
+/* ── 개념 3카드 ───────────────────────────────────────────────────────── */
+.s1-concepts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding-top: 30px;
+}
+
+.s1-concept {
+  position: relative;
+  padding: 22px 20px 20px;
+  background: #fffdf8;
+  border: 1px solid #ddd6c8;
+  border-radius: 3px;
+}
+
+.s1-concept__no {
+  display: block;
+  margin-bottom: 14px;
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: .1em;
+  color: #b3aa99;
+}
+
+.s1-concept h2 {
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.s1-concept p {
+  color: #5d584f;
+  font-size: 13.5px;
+  line-height: 1.7;
+  word-break: keep-all;
+}
+
+.s1-concept__cs {
+  margin-top: 12px !important;
+  padding-top: 12px;
+  border-top: 1px dashed #e2dbcd;
+  font-size: 12px !important;
+  color: #8a8478 !important;
+}
+
+.s1-concept code,
+.s1-note code {
+  font: 12px 'DM Mono', monospace;
+  background: #f0eadc;
+  border-radius: 3px;
+  padding: 1px 5px;
+  color: #4a4640;
+  word-break: break-all;
+}
+
+/* ── 목록 보드 ────────────────────────────────────────────────────────── */
+.s1-board {
+  padding-top: 42px;
+}
+
+.s1-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.s1-chips {
+  display: flex;
+  gap: 8px;
+}
+
+.s1-chip {
+  border: 1px solid #cfc8ba;
+  background: transparent;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 13px;
+  color: #4a4640;
+  transition: background .18s, color .18s, border-color .18s;
+}
+
+.s1-chip:hover {
+  border-color: #202018;
+}
+
+.s1-chip[aria-pressed='true'] {
+  background: #202018;
+  border-color: #202018;
+  color: #f7f3ea;
+}
+
+.s1-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #4a4640;
+  cursor: pointer;
+  user-select: none;
+}
+
+.s1-switch input {
+  width: 15px;
+  height: 15px;
+  accent-color: #202018;
+  cursor: pointer;
+}
+
+.s1-switch__count {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #e7e0d1;
+  color: #6d675c;
+  font: 11px 'DM Mono', monospace;
+  text-align: center;
+}
+
+.s1-count {
+  margin: 18px 0 16px;
+  font: 11.5px 'DM Mono', monospace;
+  letter-spacing: .04em;
+  color: #8a8478;
+}
+
+.s1-count b { color: #202018; }
+
+/* ── 글 카드 ──────────────────────────────────────────────────────────── */
+.s1-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  gap: 14px;
+}
+
+.s1-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 18px 16px;
+  background: #fffdf8;
+  border: 1px solid #ddd6c8;
+  border-top: 3px solid #ddd6c8;
+  border-radius: 3px;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.s1-card--tech { border-top-color: #80a6c4; }
+.s1-card--stock { border-top-color: #df7659; }
+
+.s1-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(32, 32, 24, .07);
+}
+
+.s1-card.is-bookmarked {
+  background: #fdf7e8;
+  border-color: #e3cfa0;
+  border-top-color: #e0b64f;
+}
+
+.s1-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.s1-badge {
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: .08em;
+  padding: 3px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.s1-badge--tech {
+  background: #e4edf4;
+  color: #3c6785;
+}
+
+.s1-badge--stock {
+  background: #fbe6df;
+  color: #a04c33;
+}
+
+.s1-star {
+  border: 0;
+  background: transparent;
+  font-size: 17px;
+  line-height: 1;
+  color: #b9b1a1;
+  padding: 2px 4px;
+  transition: transform .15s, color .15s;
+}
+
+.s1-star:hover { transform: scale(1.15); }
+.s1-star.is-on { color: #e0a92b; }
+
+.s1-card__title {
+  font-size: 16.5px;
+  line-height: 1.4;
+  margin-bottom: 8px;
+  word-break: keep-all;
+}
+
+.s1-card__summary {
+  flex: 1;
+  color: #615c53;
+  font-size: 13px;
+  line-height: 1.7;
+  word-break: keep-all;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.s1-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+
+.s1-tags li {
+  font: 10.5px 'DM Mono', monospace;
+  color: #7c766a;
+  background: #f2ecdf;
+  border-radius: 3px;
+  padding: 3px 7px;
+}
+
+.s1-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #ece5d7;
+}
+
+.s1-meta {
+  font: 10.5px 'DM Mono', monospace;
+  color: #9a9385;
+}
+
+.s1-like {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid #ddd6c8;
+  background: transparent;
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 12px;
+  color: #6d675c;
+  transition: color .15s, border-color .15s, background .15s;
+}
+
+.s1-like.is-on {
+  color: #c2452c;
+  border-color: #e8bcae;
+  background: #fdeee8;
+}
+
+/* ── 빈 목록 ──────────────────────────────────────────────────────────── */
+.s1-empty {
+  padding: 54px 20px;
+  text-align: center;
+  border: 1px dashed #d8d0bf;
+  border-radius: 3px;
+  color: #7c766a;
+  font-size: 14px;
+}
+
+.s1-reset {
+  margin-top: 14px;
+  border: 1px solid #202018;
+  background: transparent;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: 12.5px;
+}
+
+.s1-reset:hover { background: #202018; color: #f7f3ea; }
+
+/* ── 상태 확인 패널 ───────────────────────────────────────────────────── */
+.s1-inspector {
+  display: grid;
+  grid-template-columns: .85fr 1.15fr;
+  gap: 27px;
+  margin-top: 46px;
+}
+
+.s1-inspector__head h2 {
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.s1-inspector__head p {
+  color: #6d675c;
+  font-size: 13px;
+  line-height: 1.75;
+  word-break: keep-all;
+}
+
+.s1-code {
+  margin: 0;
+  padding: 18px 20px;
+  background: #202018;
+  color: #d8e0c8;
+  border-radius: 4px;
+  font: 12.5px/1.65 'DM Mono', monospace;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.s1-inspector .s1-code {
+  color: #e9e3d4;
+}
+
+/* ── 코드 설명 ────────────────────────────────────────────────────────── */
+.s1-notes {
+  margin-top: 46px;
+  padding-top: 34px;
+  border-top: 1px solid #d8d3c8;
+}
+
+.s1-notes > h2 {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.s1-notes details {
+  border-bottom: 1px solid #e2dbcd;
+  padding: 4px 0 18px;
+}
+
+.s1-notes summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  list-style: none;
+}
+
+.s1-notes summary::-webkit-details-marker { display: none; }
+
+.s1-notes summary::before {
+  content: '▸';
+  display: inline-block;
+  width: 20px;
+  color: #b3aa99;
+  transition: transform .2s;
+}
+
+.s1-notes details[open] summary::before {
+  content: '▾';
+}
+
+.s1-notes .s1-code {
+  margin: 4px 0 14px;
+}
+
+.s1-note {
+  color: #6d675c;
+  font-size: 13px;
+  line-height: 1.8;
+  word-break: keep-all;
+}
+
+/* 화면 낭독기 전용 텍스트 */
+.s1-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── 좁은 화면 ────────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .s1-concepts { grid-template-columns: 1fr; }
+  .s1-inspector { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .s1-hero { padding-top: 40px; }
+  .s1-controls { align-items: flex-start; flex-direction: column; }
+  .s1-grid { grid-template-columns: 1fr; }
+  .s1-title { font-size: 33px; }
+}
